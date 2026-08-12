@@ -1,0 +1,2 @@
+<?php
+declare(strict_types=1);namespace App\Http\Controllers;use Illuminate\Http\RedirectResponse;final class NotificationController extends Controller{public function read(string $id):RedirectResponse{$n=request()->user()->notifications()->findOrFail($id);$n->markAsRead();return back();}public function readAll():RedirectResponse{request()->user()->unreadNotifications->markAsRead();return back();}}

@@ -1,0 +1,2 @@
+<?php
+declare(strict_types=1);namespace App\Exports;use App\Models\Patient;use Maatwebsite\Excel\Concerns\{FromQuery,WithHeadings,WithMapping};final class PatientsExport implements FromQuery,WithHeadings,WithMapping{public function query(){return Patient::query()->orderBy('name');}public function headings():array{return ['No. RM','NIK','Nama','Jenis Kelamin','Tanggal Lahir','Telepon','Status'];}public function map($p):array{return [$p->medical_record_number,$p->national_id,$p->name,$p->gender,$p->birth_date->format('Y-m-d'),$p->phone,$p->status];}}

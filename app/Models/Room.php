@@ -1,0 +1,2 @@
+<?php
+declare(strict_types=1); namespace App\Models;use Illuminate\Database\Eloquent\Model;use Illuminate\Database\Eloquent\SoftDeletes;use Illuminate\Database\Eloquent\Relations\{BelongsTo,HasMany};final class Room extends Model{use SoftDeletes;protected $guarded=[];protected function casts():array{return ['daily_rate'=>'decimal:2'];}public function floor():BelongsTo{return $this->belongsTo(Floor::class);}public function beds():HasMany{return $this->hasMany(Bed::class);}public function facilities():HasMany{return $this->hasMany(RoomFacility::class);}}

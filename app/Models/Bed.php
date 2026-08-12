@@ -1,0 +1,2 @@
+<?php
+declare(strict_types=1); namespace App\Models;use App\Enums\BedStatus;use Illuminate\Database\Eloquent\Model;use Illuminate\Database\Eloquent\SoftDeletes;use Illuminate\Database\Eloquent\Relations\{BelongsTo,HasMany};final class Bed extends Model{use SoftDeletes;protected $guarded=[];protected function casts():array{return ['status'=>BedStatus::class];}public function room():BelongsTo{return $this->belongsTo(Room::class);}public function admissions():HasMany{return $this->hasMany(InpatientAdmission::class);}}

@@ -1,0 +1,2 @@
+<?php
+declare(strict_types=1); namespace App\Models;use App\Enums\VisitStatus;use Illuminate\Database\Eloquent\Model;use Illuminate\Database\Eloquent\Relations\BelongsTo;final class OutpatientVisit extends Model{protected $guarded=[];protected function casts():array{return ['visit_date'=>'date','status'=>VisitStatus::class];}public function patient():BelongsTo{return $this->belongsTo(Patient::class);}public function doctor():BelongsTo{return $this->belongsTo(Doctor::class);}public function registrar():BelongsTo{return $this->belongsTo(User::class,'registered_by');}}
